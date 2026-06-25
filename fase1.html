@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Quest do Nível 29 — Fase I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { font-size: 18px; }
+
+  body {
+    background-color: #0D0A0F;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(123,79,140,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    min-height: 100vh;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: #E8D5A3;
+  }
+
+  .f-cinzel { font-family: 'Cinzel', serif; }
+  .f-body   { font-family: 'Crimson Pro', Georgia, serif; }
+
+  /* ── Ornamental card ── */
+  .card {
+    position: relative;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(20,14,30,0.85);
+    backdrop-filter: blur(4px);
+  }
+  .card .c { position: absolute; width: 16px; height: 16px; border-style: solid; border-color: rgba(201,168,76,0.6); }
+  .card .c-tl { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .card .c-tr { top:-1px; right:-1px; border-width:2px 2px 0 0; }
+  .card .c-bl { bottom:-1px; left:-1px; border-width:0 0 2px 2px; }
+  .card .c-br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(201,168,76,0.4);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.25em;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.35), transparent);
+  }
+
+  /* ── Anagram letters ── */
+  .anagram-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .al {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 42px; height: 48px;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #F0D080;
+    text-shadow: 0 0 14px rgba(201,168,76,0.65);
+    background: rgba(30,20,10,0.7);
+    animation: glow 3s ease-in-out infinite;
+  }
+  .al-space { width: 14px; }
+
+  /* ── Input ── */
+  .rune-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(15,10,22,0.95);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 3px;
+    color: #E8D5A3;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.2rem;
+    text-align: center;
+    outline: none;
+    caret-color: #C9A84C;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .rune-input:focus {
+    border-color: #C9A84C;
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+  .rune-input::placeholder { color: rgba(138,122,106,0.55); font-style: italic; }
+
+  /* ── Button ── */
+  .rune-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2a1f0a, #1a1205, #2a1f0a);
+    border: 1px solid #C9A84C;
+    border-radius: 3px;
+    color: #F0D080;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .rune-btn:active { transform: scale(0.97); }
+  .rune-btn:hover  { box-shadow: 0 0 22px rgba(201,168,76,0.35); }
+
+  /* ── Success ── */
+  .success-card {
+    border: 1px solid rgba(80,180,80,0.45);
+    background: linear-gradient(135deg, rgba(40,80,40,0.2), rgba(15,10,22,0.95), rgba(40,80,40,0.15));
+    border-radius: 3px;
+    animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+
+  /* ── Animations ── */
+  @keyframes glow {
+    0%,100% { text-shadow: 0 0 8px rgba(201,168,76,0.45); }
+    50%      { text-shadow: 0 0 22px rgba(201,168,76,0.9), 0 0 40px rgba(201,168,76,0.35); }
+  }
+  @keyframes floatY  { 0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)} }
+  @keyframes shake   { 0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)} }
+  @keyframes popIn   { from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1} }
+  @keyframes particle{
+    0%  {transform:translateY(0) translateX(0) scale(0);opacity:0}
+    10% {opacity:.8}
+    90% {opacity:.5}
+    100%{transform:translateY(-100vh) translateX(var(--drift)) scale(.5);opacity:0}
+  }
+
+  .float-icon { animation: floatY 4s ease-in-out infinite; }
+
+  /* Particles */
+  .particle {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index:0; opacity:0;
+    animation: particle 8s ease-in infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- particles -->
+<div id="ptcl" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden"></div>
+
+<div style="position:relative;z-index:10;max-width:440px;margin:0 auto;padding:32px 20px 64px">
+
+  <!-- Header -->
+  <div style="text-align:center;margin-bottom:28px">
+    <div class="float-icon" style="font-size:2.8rem;margin-bottom:6px;filter:drop-shadow(0 0 12px rgba(201,168,76,.5))">⚔️</div>
+    <p class="f-cinzel" style="font-size:0.65rem;letter-spacing:.25em;color:rgba(201,168,76,.5);text-transform:uppercase">Ordem dos Pergaminhos Arcanos</p>
+  </div>
+
+  <!-- Title card -->
+  <div class="card" style="padding:28px 24px;text-align:center;margin-bottom:28px;box-shadow:0 0 40px rgba(201,168,76,.08)">
+    <div class="c c-tl"></div><div class="c c-tr"></div><div class="c c-bl"></div><div class="c c-br"></div>
+
+    <p class="f-cinzel" style="font-size:0.7rem;letter-spacing:.22em;color:rgba(201,168,76,.6);text-transform:uppercase;margin-bottom:12px">▸ Fase I ▸</p>
+
+    <h1 class="f-cinzel" style="font-size:1.75rem;font-weight:900;color:#E8D5A3;line-height:1.2;margin-bottom:6px">
+      Quest do Nível
+    </h1>
+    <div class="f-cinzel" style="font-size:3.8rem;font-weight:900;line-height:1;
+      background:linear-gradient(135deg,#C9A84C,#8a6a1a,#F0D080,#C9A84C);
+      background-size:200% auto;
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:shimmer 3s linear infinite">29</div>
+    <div class="f-cinzel" style="font-size:1.5rem;font-weight:900;color:#E8D5A3;margin-bottom:16px">Ativada</div>
+
+    <div class="divider" style="margin:14px 0">✦ ✦ ✦</div>
+
+    <p class="f-body" style="font-size:1.1rem;line-height:1.75;color:rgba(232,213,163,.88)">
+      Saudações, <strong style="color:#F0D080">Thaís</strong>, Arqueira do 29º Círculo.<br>
+      O destino escolheu este dia para a sua maior jornada.<br>
+      <span style="color:rgba(138,122,106,.8);font-style:italic;font-size:1rem">Os pergaminhos foram lançados. A Quest, iniciada.</span>
+    </p>
+  </div>
+
+  <!-- Enigma -->
+  <div style="margin-bottom:28px">
+    <div class="divider" style="margin-bottom:20px">✦ O Enigma ✦</div>
+
+    <div class="card" style="padding:24px 20px;text-align:center">
+      <div class="c c-tl"></div><div class="c c-tr"></div><div class="c c-bl"></div><div class="c c-br"></div>
+
+      <p class="f-body" style="font-size:1.05rem;font-style:italic;color:rgba(138,122,106,.9);margin-bottom:20px;line-height:1.6">
+        "As letras do Portal se dispersaram.<br>Reordena-as e revela o destino."
+      </p>
+
+      <!-- Row 1: GALERIA -->
+      <div class="anagram-wrap" style="margin-bottom:8px" id="row1">
+        <div class="al">A</div><div class="al">E</div><div class="al">I</div>
+        <div class="al">L</div><div class="al">R</div><div class="al">G</div><div class="al">A</div>
+        <div class="al-space"></div>
+        <div class="al">E</div><div class="al">D</div>
+      </div>
+      <!-- Row 2: ARTE -->
+      <div class="anagram-wrap" id="row2">
+        <div class="al">A</div><div class="al">R</div><div class="al">T</div><div class="al">E</div>
+      </div>
+
+      <p class="f-body" style="font-size:0.9rem;font-style:italic;color:rgba(138,122,106,.6);margin-top:16px">
+        ✦ Três palavras ocultas aguardam revelação ✦
+      </p>
+    </div>
+  </div>
+
+  <!-- Input section -->
+  <div id="input-section">
+    <div class="divider" style="margin-bottom:20px">✦ Decifrar ✦</div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <input
+        id="ans"
+        class="rune-input"
+        type="text"
+        placeholder="Insira a resposta do oráculo…"
+        autocomplete="off" autocorrect="off" spellcheck="false"
+      />
+      <p id="err" class="f-body" style="display:none;text-align:center;color:#c05050;font-size:1rem;font-style:italic">
+        ✗ Os fragmentos não se alinham. Tenta novamente, Arqueira.
+      </p>
+      <button class="rune-btn" onclick="check()">⚔ Confirmar Resposta</button>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="ok" style="display:none">
+    <div class="success-card" style="padding:28px 24px;text-align:center;position:relative">
+      <div style="position:absolute;width:16px;height:16px;border-style:solid;border-color:rgba(80,180,80,.5);border-width:2px 0 0 2px;top:-1px;left:-1px"></div>
+      <div style="position:absolute;width:16px;height:16px;border-style:solid;border-color:rgba(80,180,80,.5);border-width:2px 2px 0 0;top:-1px;right:-1px"></div>
+      <div style="position:absolute;width:16px;height:16px;border-style:solid;border-color:rgba(80,180,80,.5);border-width:0 0 2px 2px;bottom:-1px;left:-1px"></div>
+      <div style="position:absolute;width:16px;height:16px;border-style:solid;border-color:rgba(80,180,80,.5);border-width:0 2px 2px 0;bottom:-1px;right:-1px"></div>
+
+      <div style="font-size:2.8rem;margin-bottom:12px;filter:drop-shadow(0 0 16px rgba(80,200,80,.6))">🏆</div>
+      <p class="f-cinzel" style="color:#80d880;font-size:1.05rem;font-weight:700;letter-spacing:.1em;margin-bottom:12px">✦ Enigma Decifrado! ✦</p>
+
+      <div class="divider" style="margin:14px 0;--c:rgba(80,180,80,.4)">— — —</div>
+
+      <p class="f-body" style="font-size:1.15rem;line-height:1.8;color:rgba(232,213,163,.92)">
+        Perfeito! <strong style="color:#F0D080">+10 de Sabedoria.</strong><br><br>
+        Siga o <em>Mestre Deusdete</em> e o <em>Bardo Lucas</em><br>até o local decifrado.
+      </p>
+
+      <div class="f-cinzel" style="margin-top:20px;padding:10px 16px;background:rgba(50,100,50,.2);border:1px solid rgba(80,180,80,.3);color:#80d880;font-size:0.85rem;letter-spacing:.18em;border-radius:2px">
+        ▸ GALERIA DE ARTE ▸
+      </div>
+    </div>
+  </div>
+
+  <p class="f-cinzel" style="text-align:center;font-size:0.6rem;letter-spacing:.25em;color:rgba(138,122,106,.25);margin-top:40px">
+    ✦ ANIVERSÁRIO DE THAÍS · 2025 ✦
+  </p>
+</div>
+
+<style>
+@keyframes shimmer { 0%{background-position:-200% center}100%{background-position:200% center} }
+.wrong { animation: shake 0.4s ease; border-color:#c05050 !important; }
+</style>
+
+<script>
+// Particles
+(function(){
+  const c=document.getElementById('ptcl');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const colors=['#C9A84C','#F0D080','#7B4F8C','#E8D5A3'];
+    p.style.cssText=`left:${Math.random()*100}%;bottom:-10px;
+      width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*6}s;
+      --drift:${(Math.random()-.5)*80}px`;
+    c.appendChild(p);
+  }
+})();
+
+// Stagger letter glow
+document.querySelectorAll('.al').forEach((el,i)=>el.style.animationDelay=i*.12+'s');
+
+function check(){
+  const inp=document.getElementById('ans');
+  const err=document.getElementById('err');
+  const val=inp.value.toLowerCase().trim().replace(/\s+/g,' ');
+  if(val==='galeria de arte'){
+    document.getElementById('input-section').style.display='none';
+    document.getElementById('ok').style.display='block';
+    burst('#80d880');
+  } else {
+    err.style.display='block';
+    inp.classList.add('wrong');
+    setTimeout(()=>inp.classList.remove('wrong'),450);
+  }
+}
+
+function burst(color){
+  const c=document.getElementById('ptcl');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');
+    p.style.cssText=`position:fixed;left:${25+Math.random()*50}%;bottom:${15+Math.random()*70}%;
+      width:${3+Math.random()*5}px;height:${3+Math.random()*5}px;border-radius:50%;
+      background:${color};opacity:0;pointer-events:none;z-index:100;
+      animation:particle ${1+Math.random()*2}s ease-out forwards;
+      --drift:${(Math.random()-.5)*120}px`;
+    c.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+}
+
+document.getElementById('ans').addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+</script>
+</body>
+</html>
